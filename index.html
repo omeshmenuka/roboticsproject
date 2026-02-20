@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RoboForge Robotics Club</title>
+  <meta name="description" content="RoboForge Robotics Club — Build. Code. Compete." />
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --panel:#121a2b;
+      --panel2:#0f1626;
+      --text:#e8eefc;
+      --muted:#a9b4d0;
+      --accent:#34d3ff;
+      --accent2:#7c5cff;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(800px 500px at 20% -10%, rgba(52,211,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(124,92,255,.18), transparent 55%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(52,211,255,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1120px, 92vw); margin:0 auto; }
+
+    /* Top nav */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,26,.68);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:750; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 30px rgba(52,211,255,.15);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.22);
+    }
+    nav ul{
+      margin:0; padding:0; list-style:none;
+      display:flex; gap:18px; align-items:center;
+    }
+    nav a{ color:var(--muted); font-weight:600; font-size:14px; }
+    nav a:hover{ color:var(--text); }
+    .actions{ display:flex; gap:10px; align-items:center; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:700;
+      font-size:14px;
+      box-shadow: none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#07101e;
+    }
+    .btn.primary:hover{ transform: translateY(-1px); filter:brightness(1.05); }
+
+    .menuBtn{ display:none; }
+
+    /* Hero */
+    .hero{ padding:56px 0 22px; }
+    .heroGrid{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroCard{ padding:28px; overflow:hidden; position:relative; }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius: 999px;
+      font-size:13px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+    }
+    .badgeDot{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(52,211,255,.15);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.5px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+    }
+    .heroBtns{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .metaRow{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px;
+      color: var(--muted);
+      font-size:14px;
+    }
+    .metaRow span{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Right side panel (Hackathon) */
+    .sideCard{ padding:22px; display:flex; flex-direction:column; gap:14px; }
+    .sideCard h3{ margin:0; font-size:18px; }
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .countBox{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:12px;
+      text-align:center;
+    }
+    .countBox b{ display:block; font-size:20px; }
+    .countBox span{ color:var(--muted); font-size:12px; }
+    .tiny{ color:var(--muted); font-size:13px; }
+    .divider{ height:1px; background: var(--border); margin:2px 0; }
+
+    /* Sections */
+    section{ padding:26px 0; }
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:18px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .sectionHead h2{ margin:0; font-size:24px; letter-spacing:-.2px; }
+    .sectionHead p{ margin:0; color:var(--muted); max-width:70ch; }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .tile{ padding:16px; border-radius: 16px; border:1px solid var(--border); background: rgba(255,255,255,.03); }
+    .tile h3{ margin:6px 0 6px; font-size:16px; }
+    .tile p{ margin:0; color:var(--muted); font-size:14px; }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      color: var(--muted);
+      font-size:12px; font-weight:700;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+    .kdot{ width:7px; height:7px; border-radius:99px; background: var(--accent2); }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+
+    /* Lists */
+    .list{
+      margin:0; padding:0; list-style:none;
+      display:grid; gap:10px;
+    }
+    .list li{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      display:flex; gap:12px; align-items:flex-start; justify-content:space-between;
+    }
+    .list small{ color:var(--muted); }
+    .pill{
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+      background: rgba(0,0,0,.18);
+    }
+
+    /* Forms */
+    form{ display:grid; gap:10px; }
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{ min-height:110px; resize:vertical; }
+    input::placeholder, textarea::placeholder{ color: rgba(169,180,208,.7); }
+    .formRow{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+    footer{
+      border-top:1px solid var(--border);
+      margin-top:18px;
+      padding:20px 0 36px;
+      color: var(--muted);
+      font-size:14px;
+    }
+    .footGrid{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .links{ display:flex; gap:12px; flex-wrap:wrap; }
+    .links a{ color: var(--muted); }
+    .links a:hover{ color: var(--text); }
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      nav ul{ display:none; }
+      .menuBtn{ display:inline-flex; }
+      .mobileMenu{
+        display:none;
+        padding: 10px 0 16px;
+      }
+      .mobileMenu a{
+        display:block;
+        padding:10px 0;
+        color: var(--muted);
+        font-weight:700;
+        border-top:1px solid var(--border);
+      }
+      .mobileMenu a:hover{ color: var(--text); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="RoboForge Home">
+          <span class="logo" aria-hidden="true"></span>
+          <span>RoboForge</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#join">Join</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <a class="btn" href="#events">Register</a>
+          <a class="btn primary" href="#join">Join the Club</a>
+          <button class="btn menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+        <a href="#team">Team</a>
+        <a href="#join">Join</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <div class="hero">
+        <div class="heroGrid">
+          <div class="card heroCard">
+            <div class="badge"><span class="badgeDot"></span> Robotics Club • Workshops • Hackathons</div>
+            <h1>Build. Code. Compete.</h1>
+            <p class="sub">
+              RoboForge is a student robotics club where beginners become builders and builders become competitors.
+              Learn Arduino, ROS, computer vision, and real-world engineering by making robots that move.
+            </p>
+
+            <div class="heroBtns">
+              <a class="btn primary" href="#join">Become a Member</a>
+              <a class="btn" href="#projects">View Projects</a>
+              <a class="btn" href="#events">Upcoming Events</a>
+            </div>
+
+            <div class="metaRow" aria-label="Quick info">
+              <span>📍 Lab 204</span>
+              <span>🕒 Weekly meetups</span>
+              <span>🧰 No experience required</span>
+            </div>
+          </div>
+
+          <aside class="card sideCard" aria-label="Hackathon highlight">
+            <div>
+              <div class="kicker"><span class="kdot"></span> Next Event</div>
+              <h3>Robotics Hackathon 2026</h3>
+              <div class="tiny">24-hour build challenge • Teams of 3–5 • Prizes + swag</div>
+            </div>
+
+            <div class="divider" role="presentation"></div>
+
+            <div>
+              <div class="tiny"><b>Starts:</b> March 15, 2026 • 10:00</div>
+              <div class="tiny"><b>Location:</b> Engineering Building • Main Hall</div>
+            </div>
+
+            <div class="countdown" id="countdown" aria-label="Countdown to hackathon">
+              <div class="countBox"><b id="d">--</b><span>Days</span></div>
+              <div class="countBox"><b id="h">--</b><span>Hours</span></div>
+              <div class="countBox"><b id="m">--</b><span>Minutes</span></div>
+              <div class="countBox"><b id="s">--</b><span>Seconds</span></div>
+            </div>
+
+            <a class="btn primary" href="#events">Register for Hackathon</a>
+            <p class="tiny">Tip: replace the date/time in the JS section to match your real event.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="sectionHead">
+          <div>
+            <h2>About RoboForge</h2>
+            <p>We turn curiosity into capability through hands-on builds, mentorship, and competition-ready projects.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Learn</div>
+            <h3>Workshops that start simple</h3>
+            <p>Arduino basics, sensor fusion, PID control, ROS 2, and computer vision—step by step.</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Build</div>
+            <h3>Teams + real hardware</h3>
+            <p>3D printing, PCB basics, mechanical design, and embedded programming in project squads.</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Compete</div>
+            <h3>Show up and win</h3>
+            <p>We prepare for challenges like line follower, maze solver, and autonomous navigation events.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="sectionHead">
+          <div>
+            <h2>Featured Projects</h2>
+            <p>Examples you can keep, replace, or expand with photos and GitHub links.</p>
+          </div>
+          <a class="btn" href="#join">Submit a Project</a>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Control</div>
+            <h3>Line-Following Racer</h3>
+            <p>High-speed PID tuning with IR array sensors and custom motor control.</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Autonomy</div>
+            <h3>Obstacle-Avoidance Rover</h3>
+            <p>Ultrasonic + camera vision for navigation and obstacle classification.</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Manipulation</div>
+            <h3>Vision-Guided Robotic Arm</h3>
+            <p>Inverse kinematics + object detection for pick-and-place tasks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTS -->
+      <section id="events">
+        <div class="sectionHead">
+          <div>
+            <h2>Events</h2>
+            <p>Register for hackathons, workshops, and competition travel.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Upcoming</h3>
+            <ul class="list" aria-label="Upcoming events list">
+              <li>
+                <div>
+                  <b>Robotics Hackathon 2026</b><br/>
+                  <small>March 15–16, 2026 • Engineering Main Hall</small>
+                </div>
+                <span class="pill">Hackathon</span>
+              </li>
+              <li>
+                <div>
+                  <b>Intro to Arduino Workshop</b><br/>
+                  <small>April 2, 2026 • Lab 204</small>
+                </div>
+                <span class="pill">Workshop</span>
+              </li>
+              <li>
+                <div>
+                  <b>ROS 2 Navigation Night</b><br/>
+                  <small>April 23, 2026 • Lab 204</small>
+                </div>
+                <span class="pill">Build</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Quick Registration</h3>
+            <p class="tiny" style="margin-top:0;">This is a demo form. Connect it to Google Forms / Formspree / your backend.</p>
+            <form onsubmit="return demoSubmit(event,'regStatus')">
+              <div class="formRow">
+                <input required name="name" placeholder="Full name" />
+                <input required type="email" name="email" placeholder="Email" />
+              </div>
+              <select required name="event">
+                <option value="" disabled selected>Select event</option>
+                <option>Robotics Hackathon 2026</option>
+                <option>Intro to Arduino Workshop</option>
+                <option>ROS 2 Navigation Night</option>
+              </select>
+              <button class="btn primary" type="submit">Register</button>
+              <div class="tiny" id="regStatus" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team">
+        <div class="sectionHead">
+          <div>
+            <h2>Team</h2>
+            <p>Swap names/roles with your real club structure.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Lead</div>
+            <h3>Club President</h3>
+            <p><span class="pill">Amina Patel</span> • Organization, partnerships, roadmap</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Hardware</div>
+            <h3>Hardware Lead</h3>
+            <p><span class="pill">Mark Liu</span> • CAD, fabrication, electronics</p>
+          </div>
+          <div class="tile">
+            <div class="kicker"><span class="kdot"></span> Software</div>
+            <h3>Software Lead</h3>
+            <p><span class="pill">Sara Novak</span> • ROS 2, perception, autonomy</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOIN -->
+      <section id="join">
+        <div class="sectionHead">
+          <div>
+            <h2>Join RoboForge</h2>
+            <p>New to robotics? Great. Tell us what you’re into and we’ll match you with a project squad.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Member Signup</h3>
+            <form onsubmit="return demoSubmit(event,'joinStatus')">
+              <div class="formRow">
+                <input required name="name" placeholder="Full name" />
+                <input required type="email" name="email" placeholder="Email" />
+              </div>
+              <div class="formRow">
+                <select required name="interest">
+                  <option value="" disabled selected>Main interest</option>
+                  <option>Arduino / Microcontrollers</option>
+                  <option>ROS / Autonomy</option>
+                  <option>Computer Vision / AI</option>
+                  <option>Mechanical / CAD / 3D printing</option>
+                </select>
+                <select name="level">
+                  <option value="" disabled selected>Experience level</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                </select>
+              </div>
+              <textarea name="message" placeholder="Anything you want to learn or build? (optional)"></textarea>
+              <button class="btn primary" type="submit">Request Membership</button>
+              <div class="tiny" id="joinStatus" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Contact</h3>
+            <p class="tiny" style="margin-top:0;">
+              Email: <b>roboforge@university.edu</b><br/>
+              Discord: <b>discord.gg/roboforge</b><br/>
+              Location: <b>Engineering Lab 204</b>
+            </p>
+            <div class="divider" role="presentation"></div>
+            <form onsubmit="return demoSubmit(event,'msgStatus')">
+              <input required name="subject" placeholder="Subject" />
+              <textarea required name="message" placeholder="Your message"></textarea>
+              <button class="btn" type="submit">Send Message</button>
+              <div class="tiny" id="msgStatus" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footGrid">
+          <div class="brand">
+            <span class="logo" aria-hidden="true"></span>
+            <span>RoboForge</span>
+            <span style="opacity:.7;">© 2026</span>
+          </div>
+          <div class="links" aria-label="Footer links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#events">Events</a>
+            <a href="#join">Join</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.style.display === 'block';
+        mobileMenu.style.display = open ? 'none' : 'block';
+        menuBtn.setAttribute('aria-expanded', String(!open));
+      });
+    }
+
+    // Hackathon countdown (edit this date/time for your event)
+    // Uses local browser time.
+    const target = new Date('2026-03-15T10:00:00');
+    const elD = document.getElementById('d');
+    const elH = document.getElementById('h');
+    const elM = document.getElementById('m');
+    const elS = document.getElementById('s');
+
+    function tick(){
+      const now = new Date();
+      let diff = target - now;
+
+      if (diff < 0) diff = 0;
+
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const mins = Math.floor((diff / (1000*60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      elD.textContent = String(days);
+      elH.textContent = String(hours).padStart(2,'0');
+      elM.textContent = String(mins).padStart(2,'0');
+      elS.textContent = String(secs).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Demo form submit handler (no backend)
+    function demoSubmit(e, statusId){
+      e.preventDefault();
+      const status = document.getElementById(statusId);
+      if (status) status.textContent = "✅ Submitted (demo). Connect this form to a real backend to save responses.";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
